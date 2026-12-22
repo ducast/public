@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convite para jogar BoarDie</title>
+<meta name="description" content="Toque para entrar na sala e jogar.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoarDie">
+<meta property="og:title" content="Convite para jogar BoarDie">
+<meta property="og:description" content="Toque para entrar na sala e jogar.">
+<meta property="og:image" content="https://ducast.github.io/public/boardie/sala/convite.png">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<style>*{box-sizing:border-box}body{font:17px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#F4F1FF;background:#161A2C}
+main{width:100%;max-width:420px;text-align:center}img{width:100%;height:auto;border-radius:20px;display:block}h1{font-size:26px;line-height:1.25;margin:24px 0 4px}p{margin:8px 0;color:#C9C4E4}
+.code{font-size:46px;font-weight:800;letter-spacing:8px;margin:4px 0 16px 8px;color:#C4AEFF;user-select:all}
+.btn{display:block;border-radius:999px;padding:15px 20px;margin:12px 0;font-weight:800;font-size:18px;text-decoration:none;background:#7B55D6;color:#fff}.soft{background:transparent;border:2px solid #7B55D6;color:#D9CCFF}
+.small{font-size:15px}[hidden]{display:none!important}</style></head>
+<body><main>
+<img src="convite.png" alt="BoarDie" width="1024" height="500">
+<h1 id="title"></h1>
+<div id="code" class="code" hidden></div>
+<a id="open" class="btn" hidden></a>
+<a id="store" class="btn soft" hidden></a>
+<p id="hint" class="small"></p>
+</main>
+<script>
+(function () {
+  var PKG = 'io.github.ducast.boardie';
+  var STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var APP_STORE = ''; // link da App Store quando o app for publicado lá
+  // [título, título sem código, abrir, instalar, dica, computador, iPhone sem loja]
+  var T = {
+    pt: ['Você foi convidado para uma sala', 'Este convite está incompleto', 'Abrir no BoarDie', 'Instalar o BoarDie', 'Ainda não tem o app? Instale e toque de novo no link do convite. Se preferir, digite o código em "Jogar com amigos".', 'Abra este link no celular, ou digite o código no app em "Jogar com amigos".', 'O BoarDie para iPhone chega em breve à App Store.'],
+    en: ["You're invited to a room", 'This invite is incomplete', 'Open in BoarDie', 'Install BoarDie', 'Don\'t have the app yet? Install it and tap the invite link again. You can also type the code in "Play with friends".', 'Open this link on your phone, or type the code in the app under "Play with friends".', 'BoarDie for iPhone is coming soon to the App Store.'],
+    es: ['Te invitaron a una sala', 'Esta invitación está incompleta', 'Abrir en BoarDie', 'Instalar BoarDie', '¿Aún no tienes la app? Instálala y vuelve a tocar el enlace de la invitación. También puedes escribir el código en la app.', 'Abre este enlace en el móvil o escribe el código en la app.', 'BoarDie para iPhone llegará pronto a la App Store.'],
+    fr: ['Tu as une invitation dans un salon', 'Cette invitation est incomplète', 'Ouvrir dans BoarDie', 'Installer BoarDie', "Tu n'as pas encore l'app ? Installe-la puis touche à nouveau le lien. Tu peux aussi saisir le code dans l'app.", "Ouvre ce lien sur ton téléphone ou saisis le code dans l'app.", "BoarDie pour iPhone arrive bientôt sur l'App Store."],
+    de: ['Du wurdest in einen Raum eingeladen', 'Diese Einladung ist unvollständig', 'In BoarDie öffnen', 'BoarDie installieren', 'Noch keine App? Installiere sie und tippe erneut auf den Link. Du kannst den Code auch in der App eingeben.', 'Öffne den Link auf dem Handy oder gib den Code in der App ein.', 'BoarDie für iPhone kommt bald in den App Store.'],
+    it: ['Hai un invito per una stanza', 'Questo invito è incompleto', 'Apri in BoarDie', 'Installa BoarDie', "Non hai ancora l'app? Installala e tocca di nuovo il link. Puoi anche scrivere il codice nell'app.", "Apri questo link sul telefono o scrivi il codice nell'app.", "BoarDie per iPhone arriva presto sull'App Store."],
+    ru: ['Тебя пригласили в комнату', 'Приглашение неполное', 'Открыть в BoarDie', 'Установить BoarDie', 'Ещё нет приложения? Установи его и снова нажми на ссылку. Код можно ввести и в приложении.', 'Открой ссылку на телефоне или введи код в приложении.', 'BoarDie для iPhone скоро появится в App Store.'],
+    ja: ['ルームに招待されました', 'この招待リンクは不完全です', 'BoarDie で開く', 'BoarDie をインストール', 'アプリがまだない場合は、インストールしてから招待リンクをもう一度タップしてください。アプリでコードを入力することもできます。', 'スマホでこのリンクを開くか、アプリでコードを入力してください。', 'iPhone 版 BoarDie は近日 App Store に登場します。'],
+    ko: ['방에 초대받았어요', '초대 링크가 완전하지 않아요', 'BoarDie에서 열기', 'BoarDie 설치', '아직 앱이 없나요? 설치한 뒤 초대 링크를 다시 누르세요. 앱에서 코드를 입력해도 됩니다.', '휴대폰에서 이 링크를 열거나 앱에서 코드를 입력하세요.', 'iPhone용 BoarDie가 곧 App Store에 나옵니다.'],
+    zh: ['你被邀请加入房间', '邀请链接不完整', '在 BoarDie 中打开', '安装 BoarDie', '还没有应用？安装后再次点击邀请链接，也可以在应用中输入房间码。', '请在手机上打开此链接，或在应用中输入房间码。', 'iPhone 版 BoarDie 即将登陆 App Store。']
+  };
+  var lang = (navigator.language || 'pt').slice(0, 2).toLowerCase(), t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var ua = navigator.userAgent, android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var $ = function (id) { return document.getElementById(id); };
+  function text(id, s) { $(id).textContent = s; $(id).hidden = !s; }
+  // Android: só o BoarDie atende; sem o app, o navegador vai para "fallback"
+  function intent(code, fallback) {
+    return 'intent://sala?codigo=' + code + '#Intent;scheme=boardie;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  function show() {
+    // "#ABCDE" = convite; "#ABCDE-1" = já tentamos abrir o app sozinhos e a página voltou
+    var m = /^#([A-Za-z0-9]{5})(-1)?$/.exec(location.hash), code = m && m[1].toUpperCase();
+    text('title', code ? t[0] : t[1]);
+    text('code', code || '');
+    $('open').hidden = !code || !(android || ios);
+    $('open').textContent = t[2];
+    if (code) $('open').href = android ? intent(code, STORE) : 'boardie://sala?codigo=' + code;
+    var store = ios ? APP_STORE : STORE;
+    text('store', store ? t[3] : '');
+    if (store) $('store').href = store;
+    text('hint', ios && !APP_STORE ? t[6] : android || ios ? t[4] : t[5]);
+    // no iPhone só pelo botão: sem o app, o Safari mostraria um erro
+    if (code && android && !m[2]) location.replace(intent(code, location.href.split('#')[0] + '#' + code + '-1'));
+  }
+  addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body></html>
