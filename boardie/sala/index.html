@@ -3,6 +3,7 @@
 <title>Convite para jogar BoarDie</title>
 <meta name="description" content="Toque para entrar na sala e jogar.">
 <meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6849283520">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoarDie">
 <meta property="og:title" content="Convite para jogar BoarDie">
@@ -26,19 +27,19 @@ main{width:100%;max-width:420px;text-align:center}img{width:100%;height:auto;bor
 (function () {
   var PKG = 'io.github.ducast.boardie';
   var STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
-  var APP_STORE = ''; // link da App Store quando o app for publicado lá
-  // [título, título sem código, abrir, instalar, dica, computador, iPhone sem loja]
+  var APP_STORE = 'https://apps.apple.com/app/boardie/id6849283520';
+  // [título, título sem código, abrir, instalar, dica, computador]
   var T = {
-    pt: ['Você foi convidado para uma sala', 'Este convite está incompleto', 'Abrir no BoarDie', 'Instalar o BoarDie', 'Ainda não tem o app? Instale e toque de novo no link do convite. Se preferir, digite o código em "Jogar com amigos".', 'Abra este link no celular, ou digite o código no app em "Jogar com amigos".', 'O BoarDie para iPhone chega em breve à App Store.'],
-    en: ["You're invited to a room", 'This invite is incomplete', 'Open in BoarDie', 'Install BoarDie', 'Don\'t have the app yet? Install it and tap the invite link again. You can also type the code in "Play with friends".', 'Open this link on your phone, or type the code in the app under "Play with friends".', 'BoarDie for iPhone is coming soon to the App Store.'],
-    es: ['Te invitaron a una sala', 'Esta invitación está incompleta', 'Abrir en BoarDie', 'Instalar BoarDie', '¿Aún no tienes la app? Instálala y vuelve a tocar el enlace de la invitación. También puedes escribir el código en la app.', 'Abre este enlace en el móvil o escribe el código en la app.', 'BoarDie para iPhone llegará pronto a la App Store.'],
-    fr: ['Tu as une invitation dans un salon', 'Cette invitation est incomplète', 'Ouvrir dans BoarDie', 'Installer BoarDie', "Tu n'as pas encore l'app ? Installe-la puis touche à nouveau le lien. Tu peux aussi saisir le code dans l'app.", "Ouvre ce lien sur ton téléphone ou saisis le code dans l'app.", "BoarDie pour iPhone arrive bientôt sur l'App Store."],
-    de: ['Du wurdest in einen Raum eingeladen', 'Diese Einladung ist unvollständig', 'In BoarDie öffnen', 'BoarDie installieren', 'Noch keine App? Installiere sie und tippe erneut auf den Link. Du kannst den Code auch in der App eingeben.', 'Öffne den Link auf dem Handy oder gib den Code in der App ein.', 'BoarDie für iPhone kommt bald in den App Store.'],
-    it: ['Hai un invito per una stanza', 'Questo invito è incompleto', 'Apri in BoarDie', 'Installa BoarDie', "Non hai ancora l'app? Installala e tocca di nuovo il link. Puoi anche scrivere il codice nell'app.", "Apri questo link sul telefono o scrivi il codice nell'app.", "BoarDie per iPhone arriva presto sull'App Store."],
-    ru: ['Тебя пригласили в комнату', 'Приглашение неполное', 'Открыть в BoarDie', 'Установить BoarDie', 'Ещё нет приложения? Установи его и снова нажми на ссылку. Код можно ввести и в приложении.', 'Открой ссылку на телефоне или введи код в приложении.', 'BoarDie для iPhone скоро появится в App Store.'],
-    ja: ['ルームに招待されました', 'この招待リンクは不完全です', 'BoarDie で開く', 'BoarDie をインストール', 'アプリがまだない場合は、インストールしてから招待リンクをもう一度タップしてください。アプリでコードを入力することもできます。', 'スマホでこのリンクを開くか、アプリでコードを入力してください。', 'iPhone 版 BoarDie は近日 App Store に登場します。'],
-    ko: ['방에 초대받았어요', '초대 링크가 완전하지 않아요', 'BoarDie에서 열기', 'BoarDie 설치', '아직 앱이 없나요? 설치한 뒤 초대 링크를 다시 누르세요. 앱에서 코드를 입력해도 됩니다.', '휴대폰에서 이 링크를 열거나 앱에서 코드를 입력하세요.', 'iPhone용 BoarDie가 곧 App Store에 나옵니다.'],
-    zh: ['你被邀请加入房间', '邀请链接不完整', '在 BoarDie 中打开', '安装 BoarDie', '还没有应用？安装后再次点击邀请链接，也可以在应用中输入房间码。', '请在手机上打开此链接，或在应用中输入房间码。', 'iPhone 版 BoarDie 即将登陆 App Store。']
+    pt: ['Você foi convidado para uma sala', 'Este convite está incompleto', 'Abrir no BoarDie', 'Instalar o BoarDie', 'Ainda não tem o app? Instale e toque de novo no link do convite. Se preferir, digite o código em "Jogar com amigos".', 'Abra este link no celular, ou digite o código no app em "Jogar com amigos".'],
+    en: ["You're invited to a room", 'This invite is incomplete', 'Open in BoarDie', 'Install BoarDie', 'Don\'t have the app yet? Install it and tap the invite link again. You can also type the code in "Play with friends".', 'Open this link on your phone, or type the code in the app under "Play with friends".'],
+    es: ['Te invitaron a una sala', 'Esta invitación está incompleta', 'Abrir en BoarDie', 'Instalar BoarDie', '¿Aún no tienes la app? Instálala y vuelve a tocar el enlace de la invitación. También puedes escribir el código en la app.', 'Abre este enlace en el móvil o escribe el código en la app.'],
+    fr: ['Tu as une invitation dans un salon', 'Cette invitation est incomplète', 'Ouvrir dans BoarDie', 'Installer BoarDie', "Tu n'as pas encore l'app ? Installe-la puis touche à nouveau le lien. Tu peux aussi saisir le code dans l'app.", "Ouvre ce lien sur ton téléphone ou saisis le code dans l'app."],
+    de: ['Du wurdest in einen Raum eingeladen', 'Diese Einladung ist unvollständig', 'In BoarDie öffnen', 'BoarDie installieren', 'Noch keine App? Installiere sie und tippe erneut auf den Link. Du kannst den Code auch in der App eingeben.', 'Öffne den Link auf dem Handy oder gib den Code in der App ein.'],
+    it: ['Hai un invito per una stanza', 'Questo invito è incompleto', 'Apri in BoarDie', 'Installa BoarDie', "Non hai ancora l'app? Installala e tocca di nuovo il link. Puoi anche scrivere il codice nell'app.", "Apri questo link sul telefono o scrivi il codice nell'app."],
+    ru: ['Тебя пригласили в комнату', 'Приглашение неполное', 'Открыть в BoarDie', 'Установить BoarDie', 'Ещё нет приложения? Установи его и снова нажми на ссылку. Код можно ввести и в приложении.', 'Открой ссылку на телефоне или введи код в приложении.'],
+    ja: ['ルームに招待されました', 'この招待リンクは不完全です', 'BoarDie で開く', 'BoarDie をインストール', 'アプリがまだない場合は、インストールしてから招待リンクをもう一度タップしてください。アプリでコードを入力することもできます。', 'スマホでこのリンクを開くか、アプリでコードを入力してください。'],
+    ko: ['방에 초대받았어요', '초대 링크가 완전하지 않아요', 'BoarDie에서 열기', 'BoarDie 설치', '아직 앱이 없나요? 설치한 뒤 초대 링크를 다시 누르세요. 앱에서 코드를 입력해도 됩니다.', '휴대폰에서 이 링크를 열거나 앱에서 코드를 입력하세요.'],
+    zh: ['你被邀请加入房间', '邀请链接不完整', '在 BoarDie 中打开', '安装 BoarDie', '还没有应用？安装后再次点击邀请链接，也可以在应用中输入房间码。', '请在手机上打开此链接，或在应用中输入房间码。']
   };
   var lang = (navigator.language || 'pt').slice(0, 2).toLowerCase(), t = T[lang] || T.en;
   document.documentElement.lang = T[lang] ? lang : 'en';
@@ -59,9 +60,9 @@ main{width:100%;max-width:420px;text-align:center}img{width:100%;height:auto;bor
     $('open').textContent = t[2];
     if (code) $('open').href = android ? intent(code, STORE) : 'boardie://sala?codigo=' + code;
     var store = ios ? APP_STORE : STORE;
-    text('store', store ? t[3] : '');
-    if (store) $('store').href = store;
-    text('hint', ios && !APP_STORE ? t[6] : android || ios ? t[4] : t[5]);
+    text('store', t[3]);
+    $('store').href = store;
+    text('hint', android || ios ? t[4] : t[5]);
     // no iPhone só pelo botão: sem o app, o Safari mostraria um erro
     if (code && android && !m[2]) location.replace(intent(code, location.href.split('#')[0] + '#' + code + '-1'));
   }
