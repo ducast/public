@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vamos ser amigos no BoarDie?</title>
+<meta name="description" content="Toque para adicionar e comparar os pontos.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6849283520">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoarDie">
+<meta property="og:title" content="Vamos ser amigos no BoarDie?">
+<meta property="og:description" content="Toque para adicionar e comparar os pontos.">
+<meta property="og:image" content="https://ducast.github.io/public/boardie/sala/convite.png">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<style>*{box-sizing:border-box}body{font:17px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#F4F1FF;background:#161A2C}
+main{width:100%;max-width:420px;text-align:center}img{width:100%;height:auto;border-radius:20px;display:block}h1{font-size:26px;line-height:1.25;margin:24px 0 4px}p{margin:8px 0;color:#C9C4E4}
+.btn{display:block;border-radius:999px;padding:15px 20px;margin:12px 0;font-weight:800;font-size:18px;text-decoration:none;background:#7B55D6;color:#fff}.soft{background:transparent;border:2px solid #7B55D6;color:#D9CCFF}
+.small{font-size:15px}[hidden]{display:none!important}</style></head>
+<body><main>
+<img src="../sala/convite.png" alt="BoarDie" width="1024" height="500">
+<h1 id="title"></h1>
+<a id="open" class="btn" hidden></a>
+<a id="store" class="btn soft" hidden></a>
+<p id="hint" class="small"></p>
+</main>
+<script>
+(function () {
+  var PKG = 'io.github.ducast.boardie';
+  var STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var APP_STORE = 'https://apps.apple.com/app/boardie/id6849283520';
+  // [título, título sem código, abrir, instalar, dica, computador]
+  var T = {
+    pt: ["Alguém quer ser seu amigo no BoarDie", "Este link está incompleto", "Abrir no BoarDie", "Instalar o BoarDie", "Ainda não tem o app? Instale e toque de novo neste link para adicionar.", "Abra este link no celular com o BoarDie instalado."],
+    en: ["Someone wants to be your friend on BoarDie", "This link is incomplete", "Open in BoarDie", "Install BoarDie", "Don't have the app yet? Install it and tap this link again to add your friend.", "Open this link on a phone with BoarDie installed."],
+    es: ["Alguien quiere ser tu amigo en BoarDie", "Este enlace está incompleto", "Abrir en BoarDie", "Instalar BoarDie", "¿Aún no tienes la app? Instálala y vuelve a tocar este enlace.", "Abre este enlace en un móvil con BoarDie instalado."],
+    fr: ["Quelqu'un veut être ton ami sur BoarDie", "Ce lien est incomplet", "Ouvrir dans BoarDie", "Installer BoarDie", "Tu n'as pas encore l'app ? Installe-la puis touche à nouveau ce lien.", "Ouvre ce lien sur un téléphone où BoarDie est installé."],
+    de: ["Jemand möchte auf BoarDie mit dir befreundet sein", "Dieser Link ist unvollständig", "In BoarDie öffnen", "BoarDie installieren", "Noch keine App? Installiere sie und tippe erneut auf diesen Link.", "Öffne diesen Link auf einem Handy mit BoarDie."],
+    it: ["Qualcuno vuole essere tuo amico su BoarDie", "Questo link è incompleto", "Apri in BoarDie", "Installa BoarDie", "Non hai ancora l'app? Installala e tocca di nuovo questo link.", "Apri questo link su un telefono con BoarDie installato."],
+    ru: ["Кто-то хочет дружить с тобой в BoarDie", "Ссылка неполная", "Открыть в BoarDie", "Установить BoarDie", "Ещё нет приложения? Установи его и снова нажми на эту ссылку.", "Открой эту ссылку на телефоне с установленным BoarDie."],
+    ja: ["BoarDie で友だちになりたい人がいます", "このリンクは不完全です", "BoarDie で開く", "BoarDie をインストール", "アプリがまだない場合は、インストールしてからこのリンクをもう一度タップしてください。", "BoarDie をインストールしたスマホでこのリンクを開いてください。"],
+    ko: ["BoarDie에서 친구가 되고 싶어 하는 사람이 있어요", "링크가 완전하지 않아요", "BoarDie에서 열기", "BoarDie 설치", "아직 앱이 없나요? 설치한 뒤 이 링크를 다시 누르세요.", "BoarDie가 설치된 휴대폰에서 이 링크를 여세요."],
+    zh: ["有人想在 BoarDie 和你成为好友", "链接不完整", "在 BoarDie 中打开", "安装 BoarDie", "还没有应用？安装后再次点击此链接即可添加。", "请在已安装 BoarDie 的手机上打开此链接。"]
+  };
+  var lang = (navigator.language || 'pt').slice(0, 2).toLowerCase(), t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var ua = navigator.userAgent, android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var $ = function (id) { return document.getElementById(id); };
+  function text(id, s) { $(id).textContent = s; $(id).hidden = !s; }
+  // Android: só o BoarDie atende; sem o app, o navegador vai para "fallback"
+  function intent(code, fallback) {
+    return 'intent://amigos?convite=' + code + '#Intent;scheme=boardie;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  function show() {
+    // "#<12 algarismos>" = link de amizade; "#...-1" = já tentamos abrir o app sozinhos e a página voltou
+    var m = /^#([0-9a-fA-F]{12})(-1)?$/.exec(location.hash), code = m && m[1].toLowerCase();
+    text('title', code ? t[0] : t[1]);
+    $('open').hidden = !code || !(android || ios);
+    $('open').textContent = t[2];
+    if (code) $('open').href = android ? intent(code, STORE) : 'boardie://amigos?convite=' + code;
+    var store = ios ? APP_STORE : STORE;
+    text('store', t[3]);
+    $('store').href = store;
+    text('hint', android || ios ? t[4] : t[5]);
+    // no iPhone só pelo botão: sem o app, o Safari mostraria um erro
+    if (code && android && !m[2]) location.replace(intent(code, location.href.split('#')[0] + '#' + code + '-1'));
+  }
+  addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body></html>
